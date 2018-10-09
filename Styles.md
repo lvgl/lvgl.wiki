@@ -2,7 +2,7 @@ To set the appearance of the objects styles can be used. A style is a structure 
 
 By setting the fields of an `lv_style_t` structure you can influence the appearance of the objects using that style.
 
-**The objects store only a pointer to a style so the style cannot be a local variable which is destroyed after the function exists. You should use static, global or dynamically allocated variables.**
+The objects store only a pointer to a style so the style cannot be a local variable which is destroyed after the function exists. **You should use static, global or dynamically allocated variables.**
 ```c
 lv_style_t style_1;             /*OK! Global variables for styles are fine*/
 static lv_style_t style_2;      /*OK! Static variables outside the functions are fine*/
