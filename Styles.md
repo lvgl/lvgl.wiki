@@ -1,4 +1,3 @@
-# Styles
 To set the appearance of the objects styles can be used. A style is a structure variable with attributes like colors, paddings, visibility and others. There is common style type: **lv_style_t**.
 
 By setting the fields of an *lv_style_t* structure you can influence the appearance of the objects using that style.
