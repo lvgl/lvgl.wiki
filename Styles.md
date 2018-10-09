@@ -1,11 +1,11 @@
-To set the appearance of the objects styles can be used. A style is a structure variable with attributes like colors, paddings, visibility and others. There is common style type: **lv_style_t**.
+To set the appearance of the objects styles can be used. A style is a structure variable with attributes like colors, paddings, visibility, and others. There is common style type: **lv_style_t**.
 
 By setting the fields of an `lv_style_t` structure you can influence the appearance of the objects using that style.
 
 **The objects store only a pointer to a style so the style can not be a local variable which is destroyed after the function exists. You should use static, global or dynamically allocated variables.**
 
 ## Style properties
-A style have 5 main parts: common, body, text, image and line. An object will use that fields which are relevant for it. For example Lines don't care about the letter_space. To see which fields are used by an object type see their documentation.
+A style has 5 main parts: common, body, text, image and line. An object will use that fields which are relevant for it. For example, Lines don't care about the letter_space. To see which fields are used by an object type see their documentation.
 
 The fields of a style structure are the followings:
 
@@ -71,7 +71,7 @@ As you can see there is a style for screens, for buttons, plain and pretty style
 
 The built in styles are global lv_style_t variables so you can use them like: lv_btn_set_style(obj, LV_BTN_STYLE_REL, &lv_style_btn_rel)
 
-You can modify the built-in styles or you can create new styles. When creating new styles it is recommended to firstly copy a built-in style to be sure all fields are initialized with a proper value. The lv_style_copy(&dest_style, &src_style) can be used to copy styles.
+You can modify the built-in styles or you can create new styles. When creating new styles it is recommended to first copy a built-in style to be sure all fields are initialized with a proper value. The lv_style_copy(&dest_style, &src_style) can be used to copy styles.
 
 ## Style animations
 You can animate styles using `lv_style_anim_create(&anim)`. Before calling this function you have to initialize an `lv_style_anim_`t variable. The animation will fade a `style_1` to `style_2`.
@@ -91,7 +91,7 @@ a.end_cb = NULL;                    /*Call this function when the animation read
 ```
 
 ## Style example
-The example below demonstrates the above described style usage
+The example below demonstrates the above-described style usage
 
 ![Styles usage example in LittlevGL Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/style-example.png)
 ```c
@@ -124,7 +124,7 @@ lv_bar_set_value(bar1, 70);                             /*Set the bar's value*/
 ```
 
 ## Themes
-To create styles for your GUI is challenging because you need a deeper understanding of the library and you need to have some designer skills. In addition it takes a lot of time to create so much styles.
+To create styles for your GUI is challenging because you need a deeper understanding of the library and you need to have some design skills. In addition, it takes a lot of time to create so many styles.
 
 To speed up the design part themes are introduced. A theme is a style collection which contains the required styles for every object type. For example 5 styles for buttons to describe their 5 possible states. 
 Check the [Existing themes](https://littlevgl.com/themes).
@@ -138,7 +138,7 @@ theme.btn.tgl_pr    /*Toggled pressed button style*/
 theme.btn.ina       /*Inactive button style*/
 ```
 
-A theme can initialized by: `lv_theme_xxx_init(hue, font)`. Where xxx is the name of the theme, hue is a hue value from HSV color space (0..360) and font is the font applied in the theme (`NULL` to use the `LV_FONT_DEFAULT` default font)
+A theme can initialized by: `lv_theme_xxx_init(hue, font)`. Where xxx is the name of the theme, *hue* is a Hue value from HSV color space (0..360) and *font* is the font applied in the theme (`NULL` to use the `LV_FONT_DEFAULT` default font)
 
 When a theme is initialized its styles can be used like this:
 
