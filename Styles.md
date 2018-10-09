@@ -142,7 +142,7 @@ A theme can initialized by: `lv_theme_xxx_init(hue, font)`. Where xxx is the nam
 
 When a theme is initialized its styles can be used like this:
 
-[Theme usage example in Littlev Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/theme-example.png)
+![Theme usage example in Littlev Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/theme-example.png)
 ```c
 /*Create a default slider*/
 lv_obj_t *slider = lv_slider_create(lv_scr_act(), NULL);
