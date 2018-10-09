@@ -171,6 +171,6 @@ lv_obj_set_pos(slider, 10, 50);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_BG, th->slider.bg);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_INDIC, th->slider.indic);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_KNOB, th->slider.knob);
-```c
+```
 
 You can ask the library to apply the styles from a theme when you create new objects. To do this use `lv_theme_set_current(th)`;
