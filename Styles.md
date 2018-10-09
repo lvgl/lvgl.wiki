@@ -1,6 +1,6 @@
 To set the appearance of the objects styles can be used. A style is a structure variable with attributes like colors, paddings, visibility and others. There is common style type: **lv_style_t**.
 
-By setting the fields of an *lv_style_t* structure you can influence the appearance of the objects using that style.
+By setting the fields of an `lv_style_t` structure you can influence the appearance of the objects using that style.
 
 **The objects store only a pointer to a style so the style can not be a local variable which is destroyed after the function exists. You should use static, global or dynamically allocated variables.**
 
@@ -44,9 +44,6 @@ The fields of a style structure are the followings:
 
 ## Using styles
 Every object type has a unique function to set its style or styles.
-[[/img/style-built-in.png|Built in styles in LittlevGL Embedded Graphics Library]]
-
-
 
 If the object has only one style - like a label - the `lv_label_set_style(label1, &style) `function can be used to set a new style.
 
@@ -68,17 +65,18 @@ Setting the //glass style property will prevent inheriting that style//. You sho
 ## Built-in styles
 There are several built-in styles in the library:
 
+![Built in styles in LittlevGL Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/style-built-in.png)
 
-As you can see there is a style for screens, for buttons, plain and pretty styles and transparent styles as well. The lv_style_transp, lv_style_transp_fit and lv_style_transp_tight differ only in paddings: for lv_style_transp_tight all padings are zero, for lv_style_transp_fit only hor and ver paddings are zero.
+As you can see there is a style for screens, for buttons, plain and pretty styles and transparent styles as well. The `lv_style_transp`, `lv_style_transp_fit` and `lv_style_transp_tight` differ only in paddings: for `lv_style_transp_tight` all padings are zero, for `lv_style_transp_fit` only hor and ver paddings are zero.
 
 The built in styles are global lv_style_t variables so you can use them like: lv_btn_set_style(obj, LV_BTN_STYLE_REL, &lv_style_btn_rel)
 
 You can modify the built-in styles or you can create new styles. When creating new styles it is recommended to firstly copy a built-in style to be sure all fields are initialized with a proper value. The lv_style_copy(&dest_style, &src_style) can be used to copy styles.
 
-Style animations
-You can animate styles using lv_style_anim_create(&anim). Before calling this function you have to initialize an lv_style_anim_t variable. The animation will fade a style_1 to style_2
+## Style animations
+You can animate styles using `lv_style_anim_create(&anim)`. Before calling this function you have to initialize an `lv_style_anim_`t variable. The animation will fade a `style_1` to `style_2`.
 
-.
+```c
 lv_style_anim_t a;    /*Will be copied, can be local variable*/
 a.style_anim = & style_to_anim;     /*Pointer to style to animate*/
 a.style_start = & style_1;          /*Pointer to the initial style (only pointer saved) */
@@ -90,10 +88,13 @@ a.playback_pause = 0;               /*Wait before playback [ms]*/
 a.repeat = 0;                       /*1: repeat the animation*/
 a.repeat_pause = 0;                 /*Wait before repeat [ms]*/
 a.end_cb = NULL;                    /*Call this function when the animation ready*/
-Style example
-The example below demonstrates the above described style usage.
+```
 
-Styles usage example in Littlev Embedded Graphics Library
+## Style example
+The example below demonstrates the above described style usage
+
+![Styles usage example in LittlevGL Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/style-example.png)
+```c
 /*Create a style*/
 static lv_style_t style1;
 lv_style_copy(&style1, &lv_style_plain);    /*Copy a built-in style to initialize the new style*/
@@ -120,24 +121,29 @@ lv_obj_align(label, NULL, LV_ALIGN_CENTER, 0, 0);       /*Align the label to the
 lv_obj_t *bar1 = lv_bar_create(lv_scr_act(), NULL);
 lv_bar_set_style(bar1, LV_BAR_STYLE_INDIC, &style1);    /*Modify the indicator's style*/
 lv_bar_set_value(bar1, 70);                             /*Set the bar's value*/
-Themes
+```
+
+## Themes
 To create styles for your GUI is challenging because you need a deeper understanding of the library and you need to have some designer skills. In addition it takes a lot of time to create so much styles.
 
 To speed up the design part themes are introduced. A theme is a style collection which contains the required styles for every object type. For example 5 styles for buttons to describe their 5 possible states. 
-Check the Existing themes.
+Check the [Existing themes](https://littlevgl.com/themes).
 
 To be more specific a theme is a structure variable which contains a lot of lv_style_t * fields. For buttons:
-
+```c
 theme.btn.rel       /*Released button style*/
 theme.btn.pr        /*Pressed button style*/
 theme.btn.tgl_rel   /*Toggled released button style*/
 theme.btn.tgl_pr    /*Toggled pressed button style*/
 theme.btn.ina       /*Inactive button style*/
-A theme can initialized by: lv_theme_xxx_init(hue, font). Where xxx is the name of the theme, hue is a hue value from HSV color space (0..360) and font is the font applied in the theme (NULL to use the LV_FONT_DEFAULT default font)
+```
+
+A theme can initialized by: `lv_theme_xxx_init(hue, font)`. Where xxx is the name of the theme, hue is a hue value from HSV color space (0..360) and font is the font applied in the theme (`NULL` to use the `LV_FONT_DEFAULT` default font)
 
 When a theme is initialized its styles can be used like this:
 
-Theme usage example in Littlev Embedded Graphics Library
+[Theme usage example in Littlev Embedded Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/theme-example.png)
+```c
 /*Create a default slider*/
 lv_obj_t *slider = lv_slider_create(lv_scr_act(), NULL);
 lv_slider_set_value(slider, 70);
@@ -153,4 +159,6 @@ lv_obj_set_pos(slider, 10, 50);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_BG, th->slider.bg);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_INDIC, th->slider.indic);
 lv_slider_set_style(slider, LV_SLIDER_STYLE_KNOB, th->slider.knob);
-You can force the library to apply the styles from a theme when you create new objects. To do this use lv_theme_set_current(th);
+```c
+
+You can ask the library to apply the styles from a theme when you create new objects. To do this use `lv_theme_set_current(th)`;
