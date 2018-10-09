@@ -43,9 +43,9 @@ The fields of a style structure are the followings:
   - **line.opa** Line opacity (0..255 or LV_OPA_TRANSP, LV_OPA_10, LV_OPA_20 ... LV_OPA_COVER)
 
 ## Using styles
-Every object type have a unique function to set its style or styles.
-![Built in styles in Littlev Embedded Graphics Library]
-(https://github.com/littlevgl/lvgl/blob/master/img/style-built-in.png)
+Every object type has a unique function to set its style or styles.
+[[/img/style-built-in.png|Built in styles in LittlevGL Embedded Graphics Library]]
+
 
 
 If the object has only one style - like a label - the `lv_label_set_style(label1, &style) `function can be used to set a new style.
