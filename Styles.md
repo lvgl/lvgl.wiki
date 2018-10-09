@@ -2,7 +2,19 @@ To set the appearance of the objects styles can be used. A style is a structure 
 
 By setting the fields of an `lv_style_t` structure you can influence the appearance of the objects using that style.
 
-**The objects store only a pointer to a style so the style can not be a local variable which is destroyed after the function exists. You should use static, global or dynamically allocated variables.**
+**The objects store only a pointer to a style so the style cannot be a local variable which is destroyed after the function exists. You should use static, global or dynamically allocated variables.**
+```c
+lv_style_t style_1;             /*OK! Global variables for styles are fine*/
+static lv_style_t style_2;      /*OK! Static variables outside the functions are fine*/
+void my_screen_create(void) 
+{
+  static lv_style_t style_3;    /*OK! Static variables in the functions are fine*/
+  lv_style_t style_1;           /*WRONG! Styles can't be local variables*/
+
+  ...
+}
+```
+
 
 ## Style properties
 A style has 5 main parts: common, body, text, image and line. An object will use that fields which are relevant for it. For example, Lines don't care about the letter_space. To see which fields are used by an object type see their documentation.
