@@ -44,6 +44,7 @@ The fields of a style structure are the followings:
 
 ## Using styles
 Every object type have a unique function to set its style or styles.
+![Built in styles in Littlev Embedded Graphics Library](https://user-images.githubusercontent.com/7599318/46648650-4a7c6780-cb96-11e8-94ed-a11eb377a194.png)
 
 If the object has only one style - like a label - the `lv_label_set_style(label1, &style) `function can be used to set a new style.
 
