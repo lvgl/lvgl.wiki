@@ -101,7 +101,8 @@ sprintf(buf, "%s%s%s%s%s%s%s",
 /*Create style with a symbol font*/
 static lv_style_t style_sym;
 lv_style_copy(&style_sym, &lv_style_plain);
-style_sym.text.font = &lv_font_dejavu_60;       /*The built-in fonts are extended with symbols*/
+// The built-in fonts are extended with symbols
+style_sym.text.font = &lv_font_dejavu_60;
 style_sym.text.letter_space = 10;
 
 /*Create an image and use the string as source*/
