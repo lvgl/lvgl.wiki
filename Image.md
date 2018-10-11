@@ -10,7 +10,7 @@ To set the source of an image the `lv_img_set_src` function can be used.
 
 To generate a pixel array **from a PNG, JPG or BMP** image use the [Online image converter tool](https://littlevgl.com/image-to-c-array) and set the converted image with its pointer: 
 
-```
+```c
 lv_img_set_src(img1, &converted_img_var);
 ```
 
@@ -19,7 +19,7 @@ To use **external files** you also need to convert the image files using the onl
 You can set a **symbol**  from lv_symbol_def.h too. In this case, the image will be rendered as text according to the **font** specified in the style.  It enables to use light weighted mono-color 
 "letters" instead of real images. You can set symbol like this: 
 
-```
+```c
 lv_img_set_src(img1, SYMBOL_OK);
 ```
 
@@ -50,7 +50,7 @@ The images' default style is NULL so they **inherit the parent's style**.
 
 **TODO: add image**
 
-```
+```c
 /*Declare a cogwheel image variable*/
 LV_IMG_DECLARE(img_cw);
 
