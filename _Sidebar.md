@@ -14,7 +14,7 @@
   * [Image (lv_img)](https://github.com/littlevgl/lvgl/wiki/Image)
   * [Line (lv_line)](https://github.com/littlevgl/lvgl/wiki/Line)
   * [Arc (lv_arc)](https://github.com/littlevgl/lvgl/wiki/Arc)
-  * [Container (lv_cont)](https://github.com/littlevgl/lvgl/wiki/Conatiner)
+  * [Container (lv_cont)](https://github.com/littlevgl/lvgl/wiki/Container)
   * [Page (lv_page)](https://github.com/littlevgl/lvgl/wiki/Page)
   * [Window (lv_window)](https://github.com/littlevgl/lvgl/wiki/Window)
   * [Tab view (lv_tabview)](https://github.com/littlevgl/lvgl/wiki/Tab-view)
