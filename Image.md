@@ -48,7 +48,8 @@ The images' default style is NULL so they **inherit the parent's style**.
 
 ## Example
 
-**TODO: add image**
+
+![Example of Image in LittlevGL Graphics Library ](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/image-lv_img.png)
 
 ```c
 /*Declare a cogwheel image variable*/
