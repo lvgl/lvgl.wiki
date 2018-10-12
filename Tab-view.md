@@ -35,7 +35,7 @@ Use `lv_tabview_set_style(tabview, LV_TABVIEW_STYLE_...,  &style)` to set a new 
 ## Notes
 
 ## Example
-
+![Tabview image](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/tabview-lv_tab.png)
 ```c
 /*Create a Tab view object*/
 lv_obj_t *tabview;
