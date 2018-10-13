@@ -14,7 +14,7 @@ You can **navigate manually** in the list with `lv_list_up(list)` and `lv_list_d
 
 You can focus on a button directly using `lv_list_focus(btn, anim_en)`.
 
-The** animation time** of up/down/focus movements can be set via: `lv_list_set_anim_time(list, anim_time)`. Zero animation time means not animations. 
+The **animation time** of up/down/focus movements can be set via: `lv_list_set_anim_time(list, anim_time)`. Zero animation time means not animations. 
 
 ## Style usage
 
