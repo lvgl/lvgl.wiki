@@ -44,8 +44,8 @@ There are some attributes which can be enabled/disabled by `lv_obj_set_...(obj, 
 There are some specific actions which happen automatically in the library. To prevent one or more that kind of actions you can **protect the object** against them. The following protections exists:
 
 - **LV_PROTECT_NONE** No protection
-- **LV_PROTECT_POS**  Prevent automatic positioning (e.g.  Layout in [lv_cont](https://littlevgl.com/object-types/container-lv_cont))
-- **LV_PROTECT_FOLLOW** Prevent the object be followed in automatic ordering (e.g. Layout in [lv_cont](https://littlevgl.com/object-types/container-lv_cont))
+- **LV_PROTECT_POS**  Prevent automatic positioning (e.g.  Layout in [lv_cont](https://github.com/littlevgl/lvgl/wiki/Container))
+- **LV_PROTECT_FOLLOW** Prevent the object be followed in automatic ordering (e.g. Layout in [lv_cont](https://github.com/littlevgl/lvgl/wiki/Container))
 - **LV_PROTECT_PARENT** Prevent automatic parent change
 - **LV_PROTECT_CHILD_CHG** Disable the child change signal. Used by the library
 
@@ -60,7 +60,7 @@ There are **built-in animations** for the objects. The following animation types
 - **LV_ANIM_GROW_H** Grow/shrink  horizontally
 - **LV_ANIM_GROW_V** Grow/shrink  vertically
 
-The `lv_obj_animate(obj, anim_type, time, delay, callback)` applies an animation on _obj_. To determinate the direction of the animation _OR_ _ANIM_IN_ or _ANIM_OUT_ with the animation type. The default is _ANIM_IN_ if not specified. You can learn more about the [animations](https://littlevgl.com/basics#animations). (**TODO: Move link to GitHub**)
+The `lv_obj_animate(obj, anim_type, time, delay, callback)` applies an animation on _obj_. To determinate the direction of the animation _OR_ _ANIM_IN_ or _ANIM_OUT_ with the animation type. The default is _ANIM_IN_ if not specified. You can learn more about the [animations](https://github.com/littlevgl/lvgl/wiki/Animations).
 
 ## Style usage
 
