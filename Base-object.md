@@ -13,7 +13,7 @@ You can set the **x and y coordinates** relative to the parent with `lv_obj_set_
 The **object size** can be modified with `lv_obj_set_width(obj, new_width)` and `lv_obj_set_height(obj, new_height)` or in one function with `lv_obj_set_size(obj, new_width, new_height)`. 
 
 You can **align**  the object to an other with `lv_obj_align(obj1, obj2, LV_ALIGN_TYPE, x_shift, y_shift)`. The last two argument means an x and y shift after the alignment. The second argument is another object on which to align the first (`NULL` means: align to the parent). The third argument is the type of alignment:
-![Alignment types](https://littlevgl.com/docs/object_types/align.png)
+![Alignment types](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/align.png)
 
 The alignment types build like: `LV_ALIGN_OUT_TOP_MID`. For example to align a text below an image: `lv_obj_align(text, image, LV_ALIGN_OUT_BOTTOM_MID, 0, 10)`. Or to align a text in the middle of its parent: `lv_obj_align(text, NULL, LV_ALIGN_CENTER, 0, 0)`. 
 
