@@ -4,7 +4,7 @@ As it names shows the **Keyboard** object provides a keyboard to **write text**.
 
 The keyboard contains an _Ok_ and a _Hide_ button. An ok and a hide action can be specified by `lv_kb_set_ok_action(kb, action)` and `lv_kb_set_hide_action(kb, action)` to add callbacks to Ok/Hide clicks. If no action is specified then the buttons will delete the Keyboard. 
 
-The assigned Text area's **cursor** can be **managed**` by the keyboard: when the keyboard is assigned the previous Text area's cursor will be hidden an the new's will be shown. Clicking on _Ok_ or _Hide_  will also hide the cursor. The cursor manager feature is enabled by `lv_kb_set_cursor_manage(kb, true)`. The default is not manage.
+The assigned Text area's **cursor** can be **managed** by the keyboard: when the keyboard is assigned the previous Text area's cursor will be hidden an the new's will be shown. Clicking on _Ok_ or _Hide_  will also hide the cursor. The cursor manager feature is enabled by `lv_kb_set_cursor_manage(kb, true)`. The default is not manage.
 
 The Keyboards have two **modes**:
 
