@@ -41,6 +41,7 @@ The series related parameters can be set directly for each chart with `lv_chart_
 
 ![Chart image](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/chart-lv_chart.png)
 
+```c
 /*Create a style for the chart*/
 static lv_style_t style;
 lv_style_copy(&style, &lv_style_pretty);
@@ -79,3 +80,4 @@ ser2->points[4] = 65;
 ser2->points[5] = 65;
 
 lv_chart_refresh(chart); /*Required after direct set*/
+```
