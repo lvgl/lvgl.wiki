@@ -1,6 +1,6 @@
 ## Overview
 
-The message boxes act as **pop-ups**. They are built from a **background**, a **text** and **buttons**. The background is a [Container](ttps://github.com/littlevgl/lvgl/wiki/Container) object with enabled vertical fit to ensure that the text and the buttons are always visible.  
+The message boxes act as **pop-ups**. They are built from a **background**, a **text** and **buttons**. The background is a [Container](https://github.com/littlevgl/lvgl/wiki/Container) object with enabled vertical fit to ensure that the text and the buttons are always visible.  
 
 To **set the text** use the `lv_mbox_set_text(mbox, "My text")` function.
 
