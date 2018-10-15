@@ -194,17 +194,23 @@ bool my_input_read(lv_indev_data_t*data)
 ```
 
 ## Keypad or keyboard 
-
+```c
 indev_drv.type = LV_INDEV_TYPE_KEYPAD;
 indev_drv.read = my_input_read;
-
+```
 The read function should look like this:
-
+```c
 bool keyboard_read(lv_indev_data_t*data){
-    data-&gt;key =last_key();if(key_pressed()){
-        data-&gt;state = LV_INDEV_STATE_PR;}else{
-        data-&gt;state = LV_INDEV_STATE_REL;}returnfalse;/*No buffering so no more data read*/}
-
+  data->key =last_key();
+  if(key_pressed()){
+    data-&gt;state = LV_INDEV_STATE_PR;
+  }
+  else{
+    data->state = LV_INDEV_STATE_REL;
+  }
+  return false; /*No buffering so no more data read*/
+}
+```
 To use a keyboard:
 
 -  Register a _read_ function (like above) with _LV_INDEV_TYPE_KEYPAD_ type.
