@@ -1,23 +1,5 @@
 # This page is not formatted correctly yet. Please bear with us.
 
-## Content
-
-- [System architecture](https://littlevgl.com/porting#system-architecture)
-- [Requirements](https://littlevgl.com/porting#requirements)
-- [Project set-up](https://littlevgl.com/porting#project-set-up)
-    - [Get the library](https://littlevgl.com/porting#get-the-library)
-    - [Config file](https://littlevgl.com/porting#config-file)
-    - [Initialization](https://littlevgl.com/porting#initialization)
-
-- [Porting the library](https://littlevgl.com/porting#porting-the-library)
-    - [Display interface](https://littlevgl.com/porting#display-interface)
-    - [Input device interface](https://littlevgl.com/porting#input-device-interface)
-    - [Tick interface](https://littlevgl.com/porting#tick-interface)
-    - [Task handling](https://littlevgl.com/porting#task-handling)
-    - [Porting example](https://littlevgl.com/porting#porting-example)
-
-* * *
-
 ## System architecture
 
 ![System architecture of Littlev Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/sys.png)  
@@ -124,38 +106,62 @@ You can configure the driver for different operation modes. To learn more about 
 The graphics library works with an internal buffering mechanism to create advances graphics features with only one frame buffer. The internal buffer is called VDB (Virtual Display Buffer) and its size can be adjusted in lv_conf.h with _LV_VDB_SIZE_. When _LV_VDB_SIZE_ &gt; 0 then the internal buffering is used and you have to provide a 
 function which flushes the buffer's content to your display:
 
+```c
 disp_drv.disp_flush = my_disp_flush;
 ...
 void my_disp_flush(int32_t x1, int32_t y1, int32_t x2, int32_t y2, const lv_color_t* color_p)
 {
     /*TODO Copy 'color_p' to the specified area*/
-    /*Call 'lv_fluh_ready()' when ready*/lv_flush_ready();}
+    /*Call 'lv_fluh_ready()' when ready*/lv_flush_ready();
+}
+```
 
-In the flush function you can use DMA or any hardware to do the 
+In the flush function, you can use DMA or any hardware to do the 
 flushing in the background, but when the flushing is ready you have to 
 call 
-
+```c
 lv_flush_ready();
-
+```
 ##### Hardware acceleration (GPU)
 
 First of all using GPU is totally optional. But if your MCU supports graphical acceleration then you can use it. The _mem_blend_ and _mem_fill_ fields of the display driver is used to interface with a GPU. 
 The GPU related functions can be used only if internal buffering (VDB) is enabled.
 
-disp_drv.mem_blend = my_mem_blend;/*Blends two color arrays using opacity*/
-disp_drv.mem_fill = my_mem_fill;/*Fills an array with a color*/...voidmy_mem_blend(lv_color_t* dest,constlv_color_t* src,uint32_t length,lv_opa_t opa){/*TODO Copy 'src' to 'dest' but blend it with 'opa' alpha */}voidmy_mem_fill(lv_color_t* dest,uint32_t length,lv_color_t color){/*TODO Fill 'length' pixels in 'dest' with 'color'*/}
+```c
+disp_drv.mem_blend = my_mem_blend;     /*Blends two color arrays using opacity*/
+disp_drv.mem_fill = my_mem_fill;       /*Fills an array with a color*/
+...
+void my_mem_blend(lv_color_t* dest, constlv_color_t* src, uint32_t length, lv_opa_t opa)
+{
+  /*TODO Copy 'src' to 'dest' but blend it with 'opa' alpha */
+}
+
+void my_mem_fill(lv_color_t* dest, uint32_t length, lv_color_t color)
+{
+  /*TODO Fill 'length' pixels in 'dest' with 'color'*/
+}
+```
 
 ##### Unbuffered drawing
 
-It is possible to draw directly to a frame buffer when the internal buffering is dispabled (LV_VDB_SIZE = 0).
+It is possible to draw directly to a frame buffer when the internal buffering is disabled (LV_VDB_SIZE = 0).
 
+```c
 disp_drv.disp_fill = my_disp_fill;/*Fill an area in the frame buffer*/
-disp_drv.disp_map = my_disp_map;/*Copy a color_map (e.g. image) into the frame buffer*/...voidmy_disp_map(int32_t x1,int32_t y1,int32_t x2,int32_t y2,constlv_color_t* color_p){/*TODO Copy 'color_p' to the specified area*/}voidmy_disp_fill(int32_t x1,int32_t y1,int32_t x2,int32_t y2,lv_color_t color){/*TODO Fill the specified area with 'color'*/}
+disp_drv.disp_map = my_disp_map;/*Copy a color_map (e.g. image) into the frame buffer*/
+...
+void my_disp_map(int32_t x1,int32_t y1,int32_t x2,int32_t y2,constlv_color_t* color_p)
+{
+  /*TODO Copy 'color_p' to the specified area*/
+}
 
-Keep in mind this way during refresh some artifacts can be visible 
-because the layers are drawn after each other. And some high-level 
-graphics features like anti-aliasing, opacity or shadows aren't 
-available in this configuration. 
+voidmy_disp_fill(int32_t x1,int32_t y1,int32_t x2,int32_t y2,lv_color_t color)
+{
+  /*TODO Fill the specified area with 'color'*/
+}
+```
+
+Keep in mind this way during refresh some artifacts can be visible because the layers are drawn after each other. And some high-level graphics features like anti-aliasing, opacity or shadows aren't available in this configuration. 
 
 If you use an external display controller which supports accelerated filling (e.g. RA8876) then you can use this feature in _disp_fill()_
 
@@ -163,9 +169,11 @@ If you use an external display controller which supports accelerated filling (e.
 
 To set up an input device an **lv_indev_drv_t** variable has to be initialized:
 
+```c
 lv_indev_drv_t indev_drv;lv_indev_drv_init(&indev_drv);/*Basic initialization*/
 indev_drv.type =.../*See below.*/
 indev_drv.read =.../*See below.*/lv_indev_drv_register(&indev_drv);/*Register the driver in LittlevGL*/
+```
 
 **type** can be _LV_INDEV_TYPE_POINTER_ (e.g touch pad) or _LV_INDEV_TYPE_KEYPAD_ (e.g. keyboard)  
 **read** is a function pointer which will be called 
