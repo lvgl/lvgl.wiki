@@ -1,5 +1,3 @@
-# This page is not formatted correctly yet. Please bear with us.
-
 ## System architecture
 
 ![System architecture of Littlev Graphics Library](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/sys.png)  
