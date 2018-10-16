@@ -31,7 +31,7 @@
   * [Button matrix (lv_btnm)](https://github.com/littlevgl/lvgl/wiki/Button-matrix )
   * [Keyboard (lv_kb)](https://github.com/littlevgl/lvgl/wiki/Keyboard)
   * [List (lv_list)](https://github.com/littlevgl/lvgl/wiki/List)
-  * [Drop down list (lv_ddlist](https://github.com/littlevgl/lvgl/wiki/Drop-down-list)
+  * [Drop down list (lv_ddlist)](https://github.com/littlevgl/lvgl/wiki/Drop-down-list)
   * [Roller (lv_roller)](https://github.com/littlevgl/lvgl/wiki/Roller)
   * [Check box (lv_cb)](https://github.com/littlevgl/lvgl/wiki/Check-box)
   * [Switch (lv_sw)](https://github.com/littlevgl/lvgl/wiki/Switch)
