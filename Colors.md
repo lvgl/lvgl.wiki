@@ -58,24 +58,21 @@ You can also use the _LV_OPA_*_ defines in _lv_color_mix() as ratio._
 
 The color module defines the **most basic colors**:   
 
-<span style="color:#000000">LV_COLOR_BLACK</span>,   
-<span style="color:#808080">LV_COLOR_GRAY</span>,   
-<span style="color:#c0c0c0">LV_COLOR_SILVER</span>,
-<span style="background-color: #888; color:#fff">LV_COLOR_WHITE</span>,<br>
-<span style="color:#ff0000">LV_COLOR_RED</span>,  
-<span style="color:#800000">LV_COLOR_MARRON</span>, <br> 
-<span style="color:#00ff00">LV_COLOR_LIME</span>,  
-<span style="color:#008000">LV_COLOR_GREEN</span>,  
-<span style="color:#808000">LV_COLOR_OLIVE</span>, <br>  
-<span style="color:#0000ff">LV_COLOR_BLUE</span>,  
-<span style="color:#000080">LV_COLOR_NAVY</span>,    
-<span style="color:#008080">LV_COLOR_TAIL</span>,    
-<span style="color:#00ffff">LV_COLOR_CYAN</span>,  
-<span style="color:#00ffff">LV_COLOR_AQUA</span>,  <br> 
-<span style="color:#800080">LV_COLOR_PURPLE</span>, 
-<span style="color:#ff00ff">LV_COLOR_MAGENTA</span>,<br>
-<span style="color:#ffa500">LV_COLOR_ORANGE</span>,
-<span style="color:#ffff00">LV_COLOR_YELLOW</span>,
-
-
+- ![#000000](https://placehold.it/15/000000/000000?text=+) LV_COLOR_BLACK
+- ![#808080](https://placehold.it/15/808080/000000?text=+) LV_COLOR_GRAY
+- ![#c0c0c0](https://placehold.it/15/c0c0c0/000000?text=+) LV_COLOR_SILVER
+- ![#ff0000](https://placehold.it/15/ff0000/000000?text=+) LV_COLOR_RED
+- ![#800000](https://placehold.it/15/800000/000000?text=+) LV_COLOR_MARRON
+- ![#00ff00](https://placehold.it/15/00ff00/000000?text=+) LV_COLOR_LIME
+- ![#008000](https://placehold.it/15/008000/000000?text=+) LV_COLOR_GREEN
+- ![#808000](https://placehold.it/15/808000/000000?text=+) LV_COLOR_OLIVE
+- ![#0000ff](https://placehold.it/15/0000ff/000000?text=+) LV_COLOR_BLUE
+- ![#000080](https://placehold.it/15/000080/000000?text=+) LV_COLOR_NAVY
+- ![#008080](https://placehold.it/15/008080/000000?text=+) LV_COLOR_TAIL
+- ![#00ffff](https://placehold.it/15/00ffff/000000?text=+) LV_COLOR_CYAN
+- ![#00ffff](https://placehold.it/15/00ffff/000000?text=+) LV_COLOR_AQUA
+- ![#800080](https://placehold.it/15/800080/000000?text=+) LV_COLOR_PURPLE
+- ![#ff00ff](https://placehold.it/15/ff00ff/000000?text=+) LV_COLOR_MAGENTA
+- ![#ffa500](https://placehold.it/15/ffa500/000000?text=+) LV_COLOR_ORANGE
+- ![#ffff00](https://placehold.it/15/ffff00/000000?text=+) LV_COLOR_YELLOW
 * * *
