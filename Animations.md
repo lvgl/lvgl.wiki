@@ -7,13 +7,13 @@ lv_anim_t a;
 a.var = button1;							 /*Variable to animate*/						
 a.start = 100;								 /*Start value*/
 a.end = 300;								 /*End value*/
-a.fp = (lv_anim_fp_t)lv_obj_set_height;		 /*Function to be used to animate*/
-a.path = lv_anim_path_linear;                /*Path of animation*/
+a.fp = (lv_anim_fp_t)lv_obj_set_height;		                         /*Function to be used to animate*/
+a.path = lv_anim_path_linear;                                            /*Path of animation*/
 a.end_cb = NULL; 						 	 /*Callback when the animation is ready*/
 a.act_time = 0;								 /*Set < 0 to make a delay [ms]*/
 a.time = 200;								 /*Animation length [ms]*/
 a.playback = 0;								 /*1: animate in reverse direction too when the normal is ready*/
-a.playback_pause = 0;						 /*Wait before playback [ms]*/
+a.playback_pause = 0;						         /*Wait before playback [ms]*/
 a.repeat = 0;								 /*1: Repeat the animation (with or without playback)*/
 a.repeat_pause = 0;							 /*Wait before repeat [ms]*/
 
