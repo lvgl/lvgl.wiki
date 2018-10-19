@@ -25,13 +25,13 @@ Keep in mind it's not sure that the unbuffered drawing is faster. During the ren
 
 The following table summarizes the differences between the two drawing methods:
 
-|               | Unbuffered drawing | Buffered drawing |   |   |
-|---------------|--------------------|------------------|---|---|
-|  Memory usage | No extra           | >~1/10 screen    |   |   |
-| Quality       | Flickering         | Flawless         |   |   |
-|  Antialiasing | Not supported      | Supported        |   |   |
-| Transparency  | Not supported      | Supported        |   |   |
-| Shadows       | Not supported      | Supported        |   |   |
+|               | Unbuffered drawing | Buffered drawing |
+|---------------|--------------------|------------------|
+|  Memory usage | No extra           | >~1/10 screen    |
+| Quality       | Flickering         | Flawless         |
+|  Antialiasing | Not supported      | Supported        |
+| Transparency  | Not supported      | Supported        |
+| Shadows       | Not supported      | Supported        |
 
 #### Anti-aliasing
 
