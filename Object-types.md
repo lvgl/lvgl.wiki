@@ -1,1 +1,1 @@
-See: https://littlevgl.com/object-types
+The following pages contain detailed documentation for each of the objects in the Littlev Graphics Library.
