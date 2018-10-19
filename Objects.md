@@ -1,11 +1,11 @@
 In the Littlev Graphics Library the **basic building blocks** of a user interface are the objects. For example:
 
-- Button
-- Label
-- Image
-- List
-- Chart
-- Text area
+- [[Button]]
+- [[Label]]
+- [[Image]]
+- [[List]]
+- [[Chart]]
+- [[Text area]]
 
 Click to check all the existing [object types](https://github.com/littlevgl/lvgl/wiki/Object-types). 
 
