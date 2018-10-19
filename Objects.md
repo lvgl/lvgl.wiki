@@ -7,7 +7,7 @@ In the Littlev Graphics Library the **basic building blocks** of a user interfac
 - Chart
 - Text area
 
-Click to check all the existing [object types](https://littlevgl.com/object-types). 
+Click to check all the existing [object types](https://github.com/littlevgl/lvgl/wiki/Object-types). 
 
 #### Object attributes
 
@@ -29,7 +29,7 @@ lv_obj_set_size(btn1, 100, 50);						/*Button size*/
 lv_obj_set_pos(btn1, 20,30);						/*Button position*/
 ```
 
-To see all the available functions visit the Base object's [documentation](https://littlevgl.com/object-types/base-obj-lv_obj).
+To see all the available functions visit the Base object's [documentation](https://github.com/littlevgl/lvgl/wiki/Base-object).
 
 ##### Specific attributes
 
