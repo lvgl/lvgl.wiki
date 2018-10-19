@@ -77,4 +77,4 @@ Now everything is ready to use the Littlev Graphics Library in the practice or b
 
 #### Next step
 
-To create your first LittlevGL GUI you should read the pages below *Porting* in the sidebar.
+To create your first LittlevGL GUI you should read the pages below [[Porting]] in the sidebar.
