@@ -60,8 +60,7 @@ A pre-configured graphics library project (based on the latest release) is alway
 
 Run Eclipse CDT. It will show a dialogue about the **workspace path**. Before accepting it check that path and copy (and unzip) the downloaded pre-configured project there. Now you can accept the workspace path. Of course you can modify this path but in that case copy the project to that location.
 
-Close the start up window and go to **File-&gt;Import** and choose **General-&gt;Existing project into Workspace**.   
-**Browse the root directory** of the project and click **Finish**
+Close the start up window and go to **File-&gt;Import** and choose **General-&gt;Existing project into Workspace**. **Browse the root directory** of the project and click **Finish**
 
 On **Windows** you have to do two additional things:
 
