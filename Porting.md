@@ -32,7 +32,7 @@ If the MCU doesn't have TFT/LCD driver then an external display controller (E.g.
 
 - **16, 32 or 64 bit** microcontroller or processor
 - **16 MHz** clock speed
-- **8 kB RAM** for static data and ** &gt;2 KB RAM** for dynamic data (graphical objects)
+- **8 kB RAM** for static data and **&gt;2 KB RAM** for dynamic data (graphical objects)
 - **64 kB program memory** (flash)
 - **Optionally ~1/10 screen sized memory** for internal buffering (at 240 × 320, 16 bit colors it means 15 kB)
 
