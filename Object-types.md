@@ -14,6 +14,7 @@ The following pages contain detailed documentation for each of the objects in th
   * [Gauge (lv_gauge)](https://github.com/littlevgl/lvgl/wiki/Gauge)
   * [Chart (lv_chart)](https://github.com/littlevgl/lvgl/wiki/Chart)
   * [LED (lv_led)](https://github.com/littlevgl/lvgl/wiki/LED)
+  * [Preloader (lv_preload)](https://github.com/littlevgl/lvgl/wiki/Preloader)
   * [Message box (lv_mbox)](https://github.com/littlevgl/lvgl/wiki/Message-box)
   * [Text area (lv_ta)](https://github.com/littlevgl/lvgl/wiki/Text-area)
   * [Calendar (lv_calendar)](https://github.com/littlevgl/lvgl/wiki/Calendar)
@@ -27,3 +28,4 @@ The following pages contain detailed documentation for each of the objects in th
   * [Check box (lv_cb)](https://github.com/littlevgl/lvgl/wiki/Check-box)
   * [Switch (lv_sw)](https://github.com/littlevgl/lvgl/wiki/Switch)
   * [Slider (lv_slider)](https://github.com/littlevgl/lvgl/wiki/Slider)
+  
