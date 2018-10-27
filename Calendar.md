@@ -1,35 +1,35 @@
 ## Overview
 
-The Calendar object is classic calendar which can:
+The Calendar object is a classic calendar which can:
 - highlight the current day and week
-- highligh any user defined dates
+- highlight any user-defined dates
 - display the name of the days
 - go the next/previous month by button click
 
-The set and get dates in the calendar the `lv_calendar_date_t` type is used which is structure with `year`, `month` and `day` fields.
+The set and get dates in the calendar the `lv_calendar_date_t` type is used which is a structure with `year`, `month` and `day` fields.
 
 To set the **current date** use the `lv_calendar_set_today_date(calendar, &today_date)` function.
 
 To set the **shown date** use `lv_calendar_set_shown_date(calendar, &shown_date)`;
 
 The list of **highlighted dates** should be stired in a `lv_calendar_date_t` array and passed this array can be passed to `lv_calendar_set_hoghlighted_dates(calendar, &highlighted_dates)`.  
-Only the arrays potiner will be saved so the array should be a static or global variable. 
+Only the arrays pointer will be saved so the array should be a static or global variable. 
 
 The **name of the days** can be adjusted with `lv_calendar_set_day_names(calendar, day_names)` where `day_names` looks like `const char * day_names[7] = {"Su", "Mo", ...};`
 
 
-An **action to select a date** will be supported in `v5.3` and now avalibale in the `dev-5.3` branch for experimental usage.
+A**action to select a date** will be supported in `v5.3` and now available in the `dev-5.3` branch for experimental usage.
 
 
 ## Style usage
-- **LV_CALENDAR_STYLE_BG** Style of the background sing the `body` properties and the style of the data numbers using the `text` properties. 
+- **LV_CALENDAR_STYLE_BG** Style of the background using the `body` properties and the style of the data numbers using the `text` properties. 
 - **LV_CALENDAR_STYLE_HEADER** Style of the header where the current year and month is displayed. `body` and `text` properties are used.
-- **LV_CALENDAR_STYLE_HEADER_PR** Pressed header style, used when the next/prev. month button is being pressed. `text` properties are used bythe arrows.
-- **LV_CALENDAR_STYLE_DAY_NAMES** Style of the day names. `text` propertiesa re used by the day texts and `body.padding.ver` determins the space aboce the days names.
-- **LV_CALENDAR_STYLE_HIGHLIGHTED_DAYS** `text` properties are used to adjust the style of the highlightes days
+- **LV_CALENDAR_STYLE_HEADER_PR** Pressed header style, used when the next/prev. month button is being pressed. `text` properties are used by the arrows.
+- **LV_CALENDAR_STYLE_DAY_NAMES** Style of the day names. `text` properties are used by the day texts and `body.padding.ver` determines the space above the day names.
+- **LV_CALENDAR_STYLE_HIGHLIGHTED_DAYS** `text` properties are used to adjust the style of the highlights days
 - **LV_CALENDAR_STYLE_INACTIVE_DAYS** `text` properties are used to adjust the style of the visible days of previous/next month.
-- **LV_CALENDAR_STYLE_WEEK_BOX** `body` paramters are used to set the style of the week box
-- **LV_CALENDAR_STYLE_TODAY_BOX** `body` and `text` paramters are used to set the style of the today box
+- **LV_CALENDAR_STYLE_WEEK_BOX** `body` properties are used to set the style of the week box
+- **LV_CALENDAR_STYLE_TODAY_BOX** `body` and `text` properties are used to set the style of the today box
 
 ## Example
 
