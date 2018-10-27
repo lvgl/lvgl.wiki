@@ -1,4 +1,4 @@
-* [Home](https://github.com/littlevgl/lvgl/wiki)
+* [Home](https://github.com/littlevgl/lvgl/wiki) ([[ES|Home_es]])
 * [Porting](https://github.com/littlevgl/lvgl/wiki/Porting)
 * [PC simulator](https://github.com/littlevgl/lvgl/wiki/PC-simulator)
 * [Objects](https://github.com/littlevgl/lvgl/wiki/Objects)
