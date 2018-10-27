@@ -9,7 +9,7 @@ The **speed of the spinning** can be adjusted by `lv_preload_set_spin_time(prelo
 ## Style usage
 The `LV_PRELOAD_STYLE_MAIN` style describes both the arc and the border style:
 - **arc** is described by the `line` properties
-- **border** is described by the the `body.border` properties includeing `body.padding.hor/ver` (smaller is used) to give a smaller radius for the border.
+- **border** is described by the `body.border` properties including `body.padding.hor/ver` (smaller is used) to give a smaller radius for the border.
 
 ## Example
 
