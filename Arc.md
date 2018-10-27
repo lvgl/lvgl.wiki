@@ -7,13 +7,13 @@ To set the angles use the `lv_arc_set_angles(arc, start_angle, end_angle)` funct
 To **set the style** of an Arc object use `lv_arc_set_style(arc, LV_ARC_STYLE_MAIN, &style)`
 
 ## Style usage
-- **line.rounded** make the endpoints rounded (opacity won't wprk properly if set to 1)
-- **line.width** tickness of the arc
+- **line.rounded** make the endpoints rounded (opacity won't work properly if set to 1)
+- **line.width** thickness of the arc
 - **line.color** color of the arc.
 
 ## Notes
-- The **width and height** of the Arc shuld be the **same**
-- The Arc is **not supports anit-alaising** yet.
+- The **width and height** of the Arc should be the **same**
+- The Arc is **not supports anti-aliasing** yet.
 
 ## Example
 
