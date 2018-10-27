@@ -1,1 +1,47 @@
-todo
+## Overview
+
+The Arc object **draws an arc** within **start and end angles** and with a given **tickness**.
+
+To set the angles use the `lv_arc_set_angles(arc, start_angle, end_angle)` function. The zero degree is at the bottom of the object and the degrees are increasing in counter clock wise direction. The angles should be in [0;360] range.
+
+To **set the style** of an Arc object use `lv_arc_set_style(arc, LV_ARC_STYLE_MAIN, &style)`
+
+## Style usage
+- **line.rounded** make the endpoints rounded (opacity won't wprk properly if set to 1)
+- **line.width** tickness of the arc
+- **line.color** color of the arc.
+
+## Notes
+- The **width and height** of the Arc shuld be the **same**
+- The Arc is **not supports anit-alaising** yet.
+
+## Example
+
+![Arc image](https://raw.githubusercontent.com/wiki/littlevgl/lvgl/img/arc-lv_arc.png)
+
+```c
+/*Create style for the Arcs*/
+lv_style_t style;
+lv_style_copy(&style, &lv_style_plain);
+style.line.color = LV_COLOR_BLUE;           /*Arc color*/
+style.line.width = 8;                       /*Arc width*/
+
+/*Create an Arc*/
+lv_obj_t * arc = lv_arc_create(lv_scr_act(), NULL);
+lv_arc_set_style(arc, LV_ARC_STYLE_MAIN, &style);          /*Use the new style*/
+lv_arc_set_angles(arc, 90, 60);
+lv_obj_set_size(arc, 150, 150);
+lv_obj_align(arc, NULL, LV_ALIGN_CENTER, 0, 0);
+
+/*Copy the previous Arc and set different angles and size*/
+arc = lv_arc_create(lv_scr_act(), arc);
+lv_arc_set_angles(arc, 90, 20);
+lv_obj_set_size(arc, 125, 125);
+lv_obj_align(arc, NULL, LV_ALIGN_CENTER, 0, 0);
+
+/*Copy the previous Arc and set different angles and size*/
+arc = lv_arc_create(lv_scr_act(), arc);
+lv_arc_set_angles(arc, 90, 310);
+lv_obj_set_size(arc, 100, 100);
+lv_obj_align(arc, NULL, LV_ALIGN_CENTER, 0, 0);
+```
