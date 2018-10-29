@@ -1,14 +1,14 @@
 * [Home](https://github.com/littlevgl/lvgl/wiki) ([[ES|Home_es]])
-* [[Animations]]
-* [[Colors]]
-* [[Coding Style Guide]]
-* [[Drawing]]
-* [[Fonts]]
-* [[Input devices]]
-* [[Objects]]
-* [[PC simulator]]
 * [[Porting]]
+* [[PC simulator]]
+* [[Objects]]
 * [[Styles]]
+* [[Input devices]]
+* [[Colors]]
+* [[Fonts]]
+* [[Drawing]]
+* [[Animations]] 
+* [[Coding Style Guide]]
 * [[Object types]]
   * [Arc (lv_arc)](https://github.com/littlevgl/lvgl/wiki/Arc)
   * [Bar (lv_bar)](https://github.com/littlevgl/lvgl/wiki/Bar)
