@@ -1,0 +1,2 @@
+| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.png)](https://github.com/littlevgl/lvgl/wiki/Home) | [![tr-TR](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/tr.png)](https://github.com/littlevgl/lvgl/wiki/Home-tr-TR) | [![ru-RU](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/ru.png)](https://github.com/littlevgl/lvgl/wiki/Home-ru-RU) |
+| --- | --- | --- |
