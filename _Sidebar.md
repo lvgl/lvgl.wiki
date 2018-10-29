@@ -1,14 +1,15 @@
 * [Home](https://github.com/littlevgl/lvgl/wiki) ([[ES|Home_es]])
-* [Animations](https://github.com/littlevgl/lvgl/wiki/Animations)
-* [Colors](https://github.com/littlevgl/lvgl/wiki/Colors)
-* [Drawing](https://github.com/littlevgl/lvgl/wiki/Drawing)
-* [Fonts](https://github.com/littlevgl/lvgl/wiki/Fonts)
-* [Input devices](https://github.com/littlevgl/lvgl/wiki/Input-devices) 
-* [Objects](https://github.com/littlevgl/lvgl/wiki/Objects)
-* [PC simulator](https://github.com/littlevgl/lvgl/wiki/PC-simulator)
-* [Porting](https://github.com/littlevgl/lvgl/wiki/Porting)
-* [Styles](https://github.com/littlevgl/lvgl/wiki/Styles)
-* [Object types](https://github.com/littlevgl/lvgl/wiki/Object-types)
+* [[Animations]]
+* [[Colors]]
+* [[Coding Style Guide]]
+* [[Drawing]]
+* [[Fonts]]
+* [[Input devices]]
+* [[Objects]]
+* [[PC simulator]]
+* [[Porting]]
+* [[Styles]]
+* [[Object types]]
   * [Arc (lv_arc)](https://github.com/littlevgl/lvgl/wiki/Arc)
   * [Bar (lv_bar)](https://github.com/littlevgl/lvgl/wiki/Bar)
   * [Base object (lv_obj)](https://github.com/littlevgl/lvgl/wiki/Base-object)
