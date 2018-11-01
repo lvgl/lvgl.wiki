@@ -1,4 +1,4 @@
-* [Inicio](es_MX/Home.md)
+* [Inicio](Home_es_MX.md)
 * [[Porting]]
 * [[PC simulator]]
 * [[Objects]]
