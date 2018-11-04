@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 As it names shows the **Keyboard** object provides a keyboard to **write text**. You can assign a [Text area](https://github.com/littlevgl/lvgl/wiki/Text-area) to the Keyboard to put the clicked characters there. To assign the Text area use `lv_kb_set_ta(kb, ta)`.
