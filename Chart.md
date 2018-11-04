@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 Charts have a rectangle-like background with horizontal and vertical division lines. You can add any number of **series** to the charts by `lv_chart_add_series(chart, color)`. It allocates data for a `lv_chart_series_t` structure which contains the chosen _color_ and an array for the data. 
