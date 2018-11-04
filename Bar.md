@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 The Bar objects have got two main parts: a **background** which is the object itself and an **indicator** which shape is similar to the background but its width/height can be adjusted. 
