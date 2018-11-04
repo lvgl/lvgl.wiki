@@ -1,3 +1,5 @@
+_Written for v5.2_
+
 ## Overview
 
 The Slider object looks like a **Bar** supplemented **with a Knob**. The Knob can be **dragged to set a value**. The Slider also can be vertical or horizontal.
