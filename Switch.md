@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 The Switch can be used to **turn on/off**  something. The look like a little slider. The state of the switch can be changed by:
