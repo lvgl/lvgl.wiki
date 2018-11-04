@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 The Labels are the basic objects to **display text**. There is no limitation in the text size because it's stored dynamically. You can modify the text in runtime at any time with lv_label_set_text().
 
