@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 Roller allow you to simply **select one option from more** with scrolling. Its functionalities are similar to [Drop down list](https://github.com/littlevgl/lvgl/wiki/Drop-down-list).
