@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 ## Overview
 
 The LEDs are rectangle-like (or circle) object. You can set their **brightness** with `lv_led_set_bright(led, bright)`. The brightness should be between 0 (darkest) and 255 (lightest).
@@ -6,7 +8,7 @@ Use `lv_led_on(led)` and `lv_led_off(led)` to set the brightness to a predefined
 
 ## Style usage
 
-The LED uses one style which can be set by `lv_led_set_style(led, &style)`. To determine the appearance the **style.body** properties are used. The colors are darkened and shadow width is reduced at lower brightness  and gains its original value at brightness 255 to show a lighting effect.  The default style is: `lv_style_pretty_color`.
+The LED uses one style which can be set by `lv_led_set_style(led, &style)`. To determine the appearance the **style.body** properties are used. The colors are darkened and shadow width is reduced at a lower brightness and gains its original value at brightness 255 to show a lighting effect.  The default style is: `lv_style_pretty_color`.
 
 ## Notes
 
