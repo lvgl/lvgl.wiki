@@ -1,8 +1,10 @@
+_Written for v5.2_
+
 ## Overview
 
-The Image button is very similar to the simple Button object. The only difference is it displays user defined images in each state instead of drawing a button. Before reading this please learn how the Buttos work in LittelvGL: link to the button
+The Image button is very similar to the simple Button object. The only difference is it displays user-defined images in each state instead of drawing a button. Before reading this please learn how the Buttons work in LittelvGL: link to the button
 
-To set the image in a state the `lv_imgbtn_set_src(imgbtn, LV_BTN_STATE_..., &img_src)` The image sources works the same as described in the Imaga object. TODO link
+To set the image in a state the `lv_imgbtn_set_src(imgbtn, LV_BTN_STATE_..., &img_src)` The image sources works the same as described in the Image object. TODO link
 
 Similarly to the Button object **actions (callbacks) can be assigned** by `lv_imgbtn_set_action(imgbtn, LV_BTN_ACTION_..., my_action)`.
 
@@ -12,9 +14,9 @@ The **toggle** feature can be enabled with `lv_imgbtn_set_toggle(imgbtn, true)`
 
 ## Style usage
 The Image buttons can have unique styles for each state. All the `style.image` properties used by the Image button:
-- **image.color** Recolor the image to this color accordingg to `intense`
+- **image.color** Recolor the image to this color according to `intense`
 - **image.intense** The extent of recoloring (0..255 or `LV_OPA_0/10/20..100`)
-- **image.opa** Opacity of the obejct (0..255 or `LV_OPA_0/10/20..100`)
+- **image.opa** The opacity of the object (0..255 or `LV_OPA_0/10/20..100`)
 
 ## Notes
 
