@@ -198,6 +198,8 @@ bool my_input_read(lv_indev_data_t*data)
 }
 ```
 
+> **IMPORTANT NOTE:** Touchpad drivers must return the last X/Y coordinates even when the state is `LV_INDEV_STATE_REL`.
+
 #### Keypad or keyboard 
 ```c
 indev_drv.type = LV_INDEV_TYPE_KEYPAD;
