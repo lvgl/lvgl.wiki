@@ -1,3 +1,5 @@
+_Written for v5.1_
+
 You can try out the Littlev Graphics Library **using only your PC** without any development board. Write a code, run it on the PC and see the result on the monitor. It is cross-platform: Windows, Linux and OSX are supported!
 
 - Needs only few minutes setup
