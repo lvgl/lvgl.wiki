@@ -1,3 +1,5 @@
+_Written for v5.2_
+
 ## Overview
 
 The Calendar object is a classic calendar which can:
