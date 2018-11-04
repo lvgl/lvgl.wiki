@@ -1,4 +1,4 @@
-_Written for v5.1_
+_Written for v5.2_
 
 ## System architecture
 
@@ -14,11 +14,11 @@ The graphics library itself. Your application can communicate with the library t
 
 **Driver**  
 
-Besides your specific drivers it contains functions to drive your display, optionally to a GPU and to read the touch pad or buttons. 
+Besides your specific drivers, it contains functions to drive your display, optionally to a GPU and to read the touchpad or buttons. 
 
 * * *
 
-There are **two typical hardware set-ups** depending on the MCU has a LCD/TFT driver periphery or not. In both case, a frame buffer will be required to store the current image of the screen. 
+There are **two typical hardware set-ups** depending on the MCU has an LCD/TFT driver periphery or not. In both cases, a frame buffer will be required to store the current image of the screen. 
 
 **MCU with TFT/LCD driver**  
 
@@ -72,7 +72,7 @@ Copy _lvgl/lv_conf_templ.h_ next to the _lvgl_ directory and rename it to _lv_co
 
 1. **LV_HOR_RES** Your display's horizontal resolution
 2. **LV_VER_RES** Your display's vertical resolution
-3. **LV_COLOR_PETH** 8 for (RG332), 16 for (RGB565) or 24 for (RGB888 and ARGB8888). 
+3. **LV_COLOR_PETH** 8 for (RG332), 16 for (RGB565) or 32 for (RGB888 and ARGB8888). 
 
 ### Initialization
 
@@ -86,7 +86,7 @@ In order to use the graphics library you have to initialize it and the other com
 
 ## Porting the library
 
-To adopt LittlevGL into your project firstly you have to provide some functions and register them in graphics library. 
+To adopt LittlevGL into your project firstly you have to provide some functions and register them in the graphics library. 
 
 ### Display interface
 
@@ -103,8 +103,7 @@ You can configure the driver for different operation modes. To learn more about 
 
 #### Internal buffering (VDB)
 
-The graphics library works with an internal buffering mechanism to create advances graphics features with only one frame buffer. The internal buffer is called VDB (Virtual Display Buffer) and its size can be adjusted in lv_conf.h with _LV_VDB_SIZE_. When _LV_VDB_SIZE_ &gt; 0 then the internal buffering is used and you have to provide a 
-function which flushes the buffer's content to your display:
+The graphics library works with an internal buffering mechanism to create advances graphics features with only one frame buffer. The internal buffer is called VDB (Virtual Display Buffer) and its size can be adjusted in lv_conf.h with _LV_VDB_SIZE_. When _LV_VDB_SIZE_ &gt; 0 then the internal buffering is used and you have to provide a function which flushes the buffer's content to your display:
 
 ```c
 disp_drv.disp_flush = my_disp_flush;
@@ -116,8 +115,7 @@ void my_disp_flush(int32_t x1, int32_t y1, int32_t x2, int32_t y2, const lv_colo
 }
 ```
 
-In the flush function, you can use DMA or any hardware to do the 
-flushing in the background, but when the flushing is ready you have to 
+In the flush function, you can use DMA or any hardware to do the flushing in the background, but when the flushing is ready you have to 
 call 
 ```c
 lv_flush_ready();
@@ -165,24 +163,23 @@ Keep in mind this way during refresh some artifacts can be visible because the l
 
 If you use an external display controller which supports accelerated filling (e.g. RA8876) then you can use this feature in _disp_fill()_
 
-## Input device interface
+### Input device interface
 
 To set up an input device an **lv_indev_drv_t** variable has to be initialized:
 
 ```c
-lv_indev_drv_t indev_drv;lv_indev_drv_init(&indev_drv);/*Basic initialization*/
+lv_indev_drv_t indev_drv;lv_indev_drv_init(&indev_drv);  /*Basic initialization*/
 indev_drv.type =.../*See below.*/
-indev_drv.read =.../*See below.*/lv_indev_drv_register(&indev_drv);/*Register the driver in LittlevGL*/
+indev_drv.read =.../*See below.*/
+lv_indev_drv_register(&indev_drv);  /*Register the driver in LittlevGL*/
 ```
 
-**type** can be _LV_INDEV_TYPE_POINTER_ (e.g touch pad) or _LV_INDEV_TYPE_KEYPAD_ (e.g. keyboard)  
-**read** is a function pointer which will be called 
-periodically to report the current state of an input device. It can also
- buffer data and return _false_ when no more data to be read or _true_ when the buffer is not empty.
+**type** can be _LV_INDEV_TYPE_POINTER_ (e.g touchpad or mouse), _LV_INDEV_TYPE_KEYPAD_ (e.g. keyboard), _LV_INDEV_TYPE_ENCODER_ (left, right, push) or _LV_INDEV_TYPE_BUTTON_ (external buttons pressing the screen)  
+**read** is a function pointer which will be called periodically to report the current state of an input device. It can also buffer data and return _false_ when no more data to be read or _true_ when the buffer is not empty.
 
 To learn more about input devices visit [Input devices](https://littlevgl.com/basics#input-devices)
 
-###  Touch pad, mouse or any pointer
+####  Touchpad, mouse or any pointer
 
 ```c
 indev_drv.type = LV_INDEV_TYPE_POINTER;
@@ -194,14 +191,14 @@ The read function should look like this:
 ```c
 bool my_input_read(lv_indev_data_t*data)
 {
-    data-&gt;point.x = touchpad_x;
-    data-&gt;point.y = touchpad_y;
-    data-&gt;state = LV_INDEV_STATE_PR or LV_INDEV_STATE_REL;
+    data->point.x = touchpad_x;
+    data->point.y = touchpad_y;
+    data->state = LV_INDEV_STATE_PR or LV_INDEV_STATE_REL;
     return false; /*No buffering so no more data read*/
 }
 ```
 
-## Keypad or keyboard 
+#### Keypad or keyboard 
 ```c
 indev_drv.type = LV_INDEV_TYPE_KEYPAD;
 indev_drv.read = my_input_read;
@@ -209,9 +206,9 @@ indev_drv.read = my_input_read;
 The read function should look like this:
 ```c
 bool keyboard_read(lv_indev_data_t*data){
-  data->key =last_key();
+  data->key = last_key();
   if(key_pressed()){
-    data-&gt;state = LV_INDEV_STATE_PR;
+    data->state = LV_INDEV_STATE_PR;
   }
   else{
     data->state = LV_INDEV_STATE_REL;
@@ -220,21 +217,63 @@ bool keyboard_read(lv_indev_data_t*data){
 }
 ```
 To use a keyboard:
-
 -  Register a _read_ function (like above) with _LV_INDEV_TYPE_KEYPAD_ type.
- 
 - _USE_LV_GROUP_ has to be enabled in _lv_conf.h_
 -  An object group has to be created: _lv_group_create()_ and objects have to be added: _lv_group_add_obj()_
 -  The created group has to be assigned to an input device: _lv_indev_set_group(my_indev, group1);_
 -  Use _LV_GROUP_KEY_..._ to navigate among the objects in the group
 
-Visit [Touchpad-less navigation](https://littlevgl.com/basics#touchad-less-navigation) to learn more.
+Visit [Touchpad-less navigation](https://github.com/littlevgl/lvgl/wiki/Input-devices#touchpad-less-navigation) to learn more.
 
-## Tick interface
 
-The LittlevGL uses a system tick. Call the `lv_tick_inc(tick_period)` function periodically and tell the call period in millisecinds. For example if called in every milliseconds: `lv_tick_inc(1)`.
+#### Encoder 
+```c
+indev_drv.type = LV_INDEV_TYPE_ENCODER;
+indev_drv.read = my_input_read;
+```
+The read function should look like this:
+```c
+bool encoder_read(lv_indev_data_t*data){
+  data->enc_diff = enc_get_new_moves();
+  if(enc_pressed()){
+    data->state = LV_INDEV_STATE_PR;
+  }
+  else{
+    data->state = LV_INDEV_STATE_REL;
+  }
 
-## Task handling
+  return false; /*No buffering so no more data read*/
+}
+```
+
+To use an `ENCODER`, similarly to the `KEYPAD`, the objects should be added to groups
+
+#### Button 
+```c
+indev_drv.type = LV_INDEV_TYPE_BUTTON;
+indev_drv.read = my_input_read;
+```
+The read function should look like this:
+```c
+bool button_read(lv_indev_data_t*data){
+    /*Chahck and save the buttons state in a bitfield*/
+    uint8_t i;
+    for(i = 0; i < BTN_NUM; i++) {
+        data->btn &= (~(1 << i));         /*Clear the bit*/
+        if(btn_is pressed(i)) data->btn |= (LV_INDEV_STATE_PR << i);
+        else data->btn |= (LV_INDEV_STATE_REL << i);
+    }
+    return false; /*No buffering so no more data read*/
+}
+```
+
+- The buttons need to be assigned to pixels on the screen using `lv_indev_set_button_points(indev, points_array)`. Where _points_array_ look like `const lv_point_t points_array[] = {{12,30},{60,90}, ...}`   
+
+### Tick interface
+
+The LittlevGL uses a system tick. Call the `lv_tick_inc(tick_period)` function periodically and tell the call period in milliseconds. For example if called in every milliseconds: `lv_tick_inc(1)`.
+
+### Task handling
 
 To handle the tasks of LittlevGL you need to call `lv_task_handler()` periodically in one of the following:
 
@@ -242,8 +281,15 @@ To handle the tasks of LittlevGL you need to call `lv_task_handler()` periodical
 - timer interrupt periodically
 - an OS task periodically
 
-The timing is not critical but is should be about 5 milliseconds.
+The timing is not critical but is should be about 5 milliseconds to keep the system responsive.
 
-## Porting example
+### Using with an operating system
+LittlevGL is not thread-safe by default. Despite it, it's quite simple to use LittlevGL inside an operating system. 
 
-Here you will find an example for porting: [Porting tutorial](https://github.com/littlevgl/lv_examples/blob/beta/lv_tutorial/0_porting/lv_tutorial_porting.c).
+The **simple scenario** is to don't use the operating system's tasks but use `lv_task`s. An _lv_task_ is a function called periodically in `lv_task_handler`. In the _lv_task_ you can get the state of the sensors, buffers etc and call LittlevGL functions to refresh the GUI. To create an _lv_task_ use: `lv_task_create(my_func, period_ms, LV_TASK_PRIO_LOWEST/LOW/MID/HIGH/HIGHEST, custom_ptr)`
+
+If you need to **use other task or threads** you need one mutex which should be taken before calling `lv_task_handler` and released after it. In addition, you have to use to that mutex in other tasks and threads around every LittlevGL (`lv_...`) related code. This way you can use LittlevGL in a real multitasking environment. Just use a mutex to avoid concurrent calling of LittlevGL functions.
+
+### Porting example
+
+Here you will find an example porting code: [Porting tutorial](https://github.com/littlevgl/lv_examples/blob/beta/lv_tutorial/0_porting/lv_tutorial_porting.c).
