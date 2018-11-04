@@ -1,12 +1,10 @@
-## Inheritance
-
-- Inherited from the [Base object](https://littlevgl.com/object-types/base-obj-lv_obj) so every `lv_obj_...` function can be used to set position, size, style and other basic attributes.
+_Written for v5.1_
 
 ## Overview
 
-The line object are capable of **drawing straight lines** between a set of points. The points has to be stored in an `lv_point_t` array and passed to the object by the `lv_line_set_points(lines, point_array, point_num)` function. 
+The line object is capable of **drawing straight lines** between a set of points. The points has to be stored in an `lv_point_t` array and passed to the object by the `lv_line_set_points(lines, point_array, point_num)` function. 
 
-It is possible to **automatically set the size** of the line object according to its points. You can enable it with the `lv_line_set_auto_size(line, true)` function. If enabled then when the points are set then the object width and height will be changed according to the  max. x and max. y coordinates among the points. The _auto size_ is enabled by default.
+It is possible to **automatically set the size** of the line object according to its points. You can enable it with the `lv_line_set_auto_size(line, true)` function. If enabled then when the points are set then the object width and height will be changed according to the max. x and max. y coordinates among the points. The _auto size_ is enabled by default.
 
 Basically the _y == 0_ point is in the top of the object but you can **invert the y coordinates** with `lv_line_set_y_invert(line, true)`. After it the y coordinates will be subtracted from object's height.
 
