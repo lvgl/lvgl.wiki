@@ -1,4 +1,6 @@
-In LittlevGL fonts are bitmaps and other descriptors  to store the images of the letters (glyph) and some additional information. A font is stored in a **lv_font_t** variable and can be set it in style's _text.font_ field. 
+_Written for v5.1_
+
+In LittlevGL fonts are bitmaps and other descriptors to store the images of the letters (glyph) and some additional information. A font is stored in a **lv_font_t** variable and can be set it in style's _text.font_ field. 
 
 The fonts have a **bpp (Bit-Per-Pixel)** property. It shows how much bit is used to describe a pixel in the font. The value stored for a pixel determines the pixel's opacity. This way the image of the letters (especially on the edges) can be smooth and even. The possible bpp values are 1, 2, 4 and 8 (higher value means better quality). The bpp also affects the required memory size to store the font. E.g. bpp = 4 makes the font's memory size 4 times greater compared to bpp = 1.  
 
@@ -19,7 +21,7 @@ The built-in fonts exist with **multiply character-sets** in each size:
 - Latin supplement (Unicode 160..255)
 - Cyrillic (Unicode 1024..1279)
 
-The built-in fonts uses the _Dejavu_ font.
+The built-in fonts use the _Dejavu_ font.
 
 The built-in fonts are **global variables** with names like: 
 
@@ -33,13 +35,13 @@ The LittlevGL supports Unicode letter from **UTF-8** coded characters. You need 
 
 After it the texts will be decoded to determine the Unicode values. To display the letters your font needs to contain the image (glyph) of the characters. 
 
-You can assign more fonts to create a **larger character-set**. To do this choose a base font (typically the ASCII font) and add the extensions to it: `lv_font_add(child, parent)`. Only fonts with same height can be assigned.
+You can assign more fonts to create a **larger character-set**. To do this choose a base font (typically the ASCII font) and add the extensions to it: `lv_font_add(child, parent)`. Only fonts with the same height can be assigned.
 
 The built-in fonts are already added to the same sized ASCII font. For example if _USE_LV_FONT_DEJAVU_20_ and _USE_LV_FONT_DEJAVU_20_LATIN_SUP_ are enabled in `lv_conf.h` then the _"abcÁÖÜ"_ text can be rendered when using _lv_font_dejavu_20_.
 
 #### Symbol fonts
 
-The symbol fonts are special fonts which contain symbols instead of letters. There are **built-in symbol fonts** as well and they are also assigned to the ASCII font with the same size. In a text a symbol can be referenced like _SYMBOL_LEFT_, _SYMBOL_RIGHT_ etc. You can mix these symbol names with strings: 
+The symbol fonts are special fonts which contain symbols instead of letters. There are **built-in symbol fonts** as well and they are also assigned to the ASCII font with the same size. In a text, a symbol can be referenced like _SYMBOL_LEFT_, _SYMBOL_RIGHT_ etc. You can mix these symbol names with strings: 
 
 ```c
 lv_label_set_text(label1,"Right "SYMBOL_RIGHT);
