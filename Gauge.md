@@ -1,3 +1,4 @@
+_Written for v5.1_
 ## Overview
 
 The gauge is a meter with **scale labels** and **needles**. You can use the `lv_gauge_set_scale(gauge, angle, line_num, label_cnt)` function to adjust the scale angle and the number of the scale lines and labels. The default settings are:  220 degrees, 6 scale labels and 21 lines.
