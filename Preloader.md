@@ -1,3 +1,5 @@
+_Written for v5.2_
+
 ## Overview
 The preloader object is **a spinning arc over a border**. 
 
