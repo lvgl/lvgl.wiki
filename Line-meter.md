@@ -1,6 +1,8 @@
+_Written for v5.1_
+
 ## Overview
 
-The Line Meter object consists some **radial lines** which draw a scale. When setting a new value with `lv_lmeter_set_value(lmeter, new_value)` the proportional part of the scale will be recolored. 
+The Line Meter object consists of some **radial lines** which draw a scale. When setting a new value with `lv_lmeter_set_value(lmeter, new_value)` the proportional part of the scale will be recolored. 
 
 The `lv_lmeter_set_range(lmeter, min, max)` function sets the **range** of the line meter.
 
@@ -23,7 +25,7 @@ The default style is _lv_style_pretty_color_.
 - The line meter has no background.
 - It is recommended to use **antialiasing** on smaller dpi displays to show smooth lines
 - Odd number of scale lines look better
-- It looks better if scale angle is: (line number - 1) * N, where N is an integer
+- It looks better if the scale angle is: (line number - 1) * N, where N is an integer
 
 ## Example
 
