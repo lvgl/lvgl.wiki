@@ -12,7 +12,7 @@ A **callback function** can be specified with `lv_roller_set_action(roller, my_a
 
 The roller's **height** can be adjusted with `lv_roller_set_visible_row_count(roller, row_cnt)` to set number of visible options. 
 
-The **width** is adjusted automatically. To prevent this apply `lv_roller_set_hor_fit(roller, false)` and set the width manually by `lv_obj_set_width(roller, width)`. You should use `lv_roller_set_hor_fit(roller, false)` instead of `lv_cont_set_fit(lv_page_get_scrl(roller), false, false);`, ohterwise you'll get a LV_LABEL_ALIGN_LEFT style of the list label text.
+The **width** is adjusted automatically. To prevent this apply `lv_roller_set_hor_fit(roller, false)` and set the width manually by `lv_obj_set_width(roller, width)`. You should use `lv_roller_set_hor_fit(roller, false)` instead of `lv_cont_set_fit(lv_page_get_scrl(roller), false, false);`, ohterwise you'll get an LV_LABEL_ALIGN_LEFT style of the list label text.
 
 The Roller's open/close **animation** time is adjusted by `lv_roller_set_anim_time(roller, anim_time)`. Zero animation time means no animation. This feature is implemented within lv_ddlist.c in v5.2: `lv_ddlist_set_anim_time(roller, anim_time);` should be used for animation.
 
