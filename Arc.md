@@ -4,7 +4,7 @@ _Written for v5.2_
 
 The Arc object **draws an arc** within **start and end angles** and with a given **tickness**.
 
-To set the angles use the `lv_arc_set_angles(arc, start_angle, end_angle)` function. The zero degree is at the bottom of the object and the degrees are increasing in counter-clockwise direction. The angles should be in [0;360] range.
+To set the angles use the `lv_arc_set_angles(arc, start_angle, end_angle)` function. The zero degree is at the bottom of the object and the degrees are increasing in a counter-clockwise direction. The angles should be in [0;360] range.
 
 To **set the style** of an Arc object use `lv_arc_set_style(arc, LV_ARC_STYLE_MAIN, &style)`
 
@@ -15,7 +15,7 @@ To **set the style** of an Arc object use `lv_arc_set_style(arc, LV_ARC_STYLE_MA
 
 ## Notes
 - The **width and height** of the Arc should be the **same**
-- The Arc is **not supports anti-aliasing** yet.
+- Currently the Arc object **does not support anti-aliasing**.
 
 ## Example
 
