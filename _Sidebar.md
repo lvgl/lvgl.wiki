@@ -34,7 +34,7 @@
   * [Preloader (lv_preload)](https://github.com/littlevgl/lvgl/wiki/Preloader)
   * [Roller (lv_roller)](https://github.com/littlevgl/lvgl/wiki/Roller)
   * [Slider (lv_slider)](https://github.com/littlevgl/lvgl/wiki/Slider)
-  * [Spinbox (lv_slider)](https://github.com/littlevgl/lvgl/wiki/Spinbox)
+  * [Spinbox (lv_spinbox)](https://github.com/littlevgl/lvgl/wiki/Spinbox)
   * [Switch (lv_sw)](https://github.com/littlevgl/lvgl/wiki/Switch)
   * [Tab view (lv_tabview)](https://github.com/littlevgl/lvgl/wiki/Tab-view)
   * [Text area (lv_ta)](https://github.com/littlevgl/lvgl/wiki/Text-area)
