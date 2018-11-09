@@ -283,7 +283,39 @@ To handle the tasks of LittlevGL you need to call `lv_task_handler()` periodical
 - timer interrupt periodically
 - an OS task periodically
 
-The timing is not critical but is should be about 5 milliseconds to keep the system responsive.
+The timing is not critical but it should be about 5 milliseconds to keep the system responsive.
+
+Example:
+```c
+while(1) {
+  lv_task_handler();
+  my_delay_ms(5);
+}
+```
+
+The MCU can go to **sleep** when no user input happens. In this case the main `while(1)` should look like this:
+```c
+while(1) {
+  /*Normal operation in 1 sec*/ 
+  if(lv_indev_get_inactive_time(NULL) < 1000) {    
+	lv_task_handler();
+  } 
+  /*Sleep after 1 sec inactivity*/
+  else {                                         
+	timer_stop();               /*Stop the timer where lv_tick_inc() is called*/
+	sleep();		    /*Sleep the MCU*/
+  }
+  my_delay_ms(5);
+}
+```
+
+You should also add these lines to your input device read function if a press happens:
+```c
+/*Force task execution on wake-up*/
+lv_tick_inc(LV_REFR_PERIOD);
+lv_task_handler();
+``` 
+
 
 ### Using with an operating system
 LittlevGL is not thread-safe by default. Despite it, it's quite simple to use LittlevGL inside an operating system. 
