@@ -174,7 +174,12 @@ indev_drv.read =.../*See below.*/
 lv_indev_drv_register(&indev_drv);  /*Register the driver in LittlevGL*/
 ```
 
-**type** can be _LV_INDEV_TYPE_POINTER_ (e.g touchpad or mouse), _LV_INDEV_TYPE_KEYPAD_ (e.g. keyboard), _LV_INDEV_TYPE_ENCODER_ (left, right, push) or _LV_INDEV_TYPE_BUTTON_ (external buttons pressing the screen)  
+**type** can be 
+- LV_INDEV_TYPE_POINTER: touchpad or mouse
+- LV_INDEV_TYPE_KEYPAD: keyboard
+- LV_INDEV_TYPE_ENCODER: left, right, push
+- LV_INDEV_TYPE_BUTTON: external buttons pressing the screen
+  
 **read** is a function pointer which will be called periodically to report the current state of an input device. It can also buffer data and return _false_ when no more data to be read or _true_ when the buffer is not empty.
 
 To learn more about input devices visit [Input devices](https://littlevgl.com/basics#input-devices)
@@ -248,7 +253,7 @@ bool encoder_read(lv_indev_data_t*data){
 }
 ```
 
-To use an `ENCODER`, similarly to the `KEYPAD`, the objects should be added to groups
+- To use an `ENCODER`, similarly to the `KEYPAD`, the objects should be added to groups
 
 #### Button 
 ```c
@@ -258,20 +263,18 @@ indev_drv.read = my_input_read;
 The read function should look like this:
 ```c
 bool button_read(lv_indev_data_t*data){
-    /*Chahck and save the buttons state in a bitfield*/
-    uint8_t i;
-    for(i = 0; i < BTN_NUM; i++) {
-        data->btn &= (~(1 << i));         /*Clear the bit*/
-        if(btn_is pressed(i)) data->btn |= (LV_INDEV_STATE_PR << i);
-        else data->btn |= (LV_INDEV_STATE_REL << i);
+    int btn_pr = my_btn_read();     /*Get the ID (0,1,2...) of the pressed button*/
+    if(btn_pr >= 0) {               /*Is there a button press?*/       
+       data->btn = btn_pr;          /*Save the ID of the pressed button*/
+       data->state = LV_INDEV_STATE_PR;  /*Save the pressed state*/
+    } else {
+       data->state = LV_INDEV_STATE_REL; /*Save the released state*/
     }
-    return false; /*No buffering so no more data read*/
+    return false;                    /*No buffering so no more data read*/
 }
 ```
 
 - The buttons need to be assigned to pixels on the screen using `lv_indev_set_button_points(indev, points_array)`. Where _points_array_ look like `const lv_point_t points_array[] = {{12,30},{60,90}, ...}`   
-- The bits of `data->btn` represens the state of the buttons. The bits' value should be `LV_INDEV_STATE_REL` or `LV_INDEV_STATE_PR`
-- `data->state` is not used with the input device type.
 
 ### Tick interface
 
