@@ -263,13 +263,17 @@ indev_drv.read = my_input_read;
 The read function should look like this:
 ```c
 bool button_read(lv_indev_data_t*data){
+    static uint32_t last_btn = 0;   /*Store the last pressed button*/ 
     int btn_pr = my_btn_read();     /*Get the ID (0,1,2...) of the pressed button*/
-    if(btn_pr >= 0) {               /*Is there a button press?*/       
-       data->btn = btn_pr;          /*Save the ID of the pressed button*/
-       data->state = LV_INDEV_STATE_PR;  /*Save the pressed state*/
+    if(btn_pr >= 0) {               /*Is there a button press?*/  
+       last_btn = btn_pr;           /*Save the ID of the pressed button*/
+       data->state = LV_INDEV_STATE_PR;  /*Set the pressed state*/
     } else {
-       data->state = LV_INDEV_STATE_REL; /*Save the released state*/
+       data->state = LV_INDEV_STATE_REL; /*Set the released state*/
     }
+  
+    data->btn = last_btn;            /*Set the last button*/         
+   
     return false;                    /*No buffering so no more data read*/
 }
 ```
