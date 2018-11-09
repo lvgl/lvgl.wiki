@@ -270,6 +270,8 @@ bool button_read(lv_indev_data_t*data){
 ```
 
 - The buttons need to be assigned to pixels on the screen using `lv_indev_set_button_points(indev, points_array)`. Where _points_array_ look like `const lv_point_t points_array[] = {{12,30},{60,90}, ...}`   
+- The bits of `data->btn` represens the state of the buttons. The bits' value should be `LV_INDEV_STATE_REL` or `LV_INDEV_STATE_PR`
+- `data->state` is not used with the input device type.
 
 ### Tick interface
 
