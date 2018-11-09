@@ -322,9 +322,11 @@ You should also add these lines to your input device read function if a press ha
 ```c
 /*Force task execution on wake-up*/
 lv_tick_inc(LV_REFR_PERIOD);
+timer_start();               /*Restart the timer where lv_tick_inc() is called*/
 lv_task_handler();
 ``` 
 
+In addition to `lv_indev_get_inactive_time()` you can check `lv_anim_count_running()` to see if every animations are finished.
 
 ### Using with an operating system
 LittlevGL is not thread-safe by default. Despite it, it's quite simple to use LittlevGL inside an operating system. 
