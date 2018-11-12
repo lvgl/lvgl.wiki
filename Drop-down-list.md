@@ -1,4 +1,4 @@
-_Written for v5.1_
+_Written for v5.3, revision 2_
 
 ## Overview
 
@@ -17,6 +17,8 @@ The **width** is also adjusted automatically. To prevent this apply `lv_ddlist_s
 Similarly to [Page](https://github.com/littlevgl/lvgl/wiki/Page) with fix height the Drop Down List supports various **scrollbar display modes**. It can be set by `lv_ddlist_set_sb_mode(ddlist, LV_SB_MODE_...)`.
 
 The Drop Down List open/close animation time is adjusted by `lv_ddlist_set_anim_time(ddlist, anim_time)`. Zero animation time means no animation.
+
+**New in v5.3** is the ability to enable an arrow on the side of the drop down list. To use this feature you can call `lv_ddlist_set_draw_arrow(ddlist, true)`.
 
 ## Style usage
 
