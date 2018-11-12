@@ -1,3 +1,5 @@
+*Revision 2*
+
 ## File format
 Use [lv_misc/lv_templ.c](https://github.com/littlevgl/lvgl/blob/master/lv_misc/lv_templ.c) and [lv_misc/lv_templ.h](https://github.com/littlevgl/lvgl/blob/master/lv_misc/lv_templ.h)
 
@@ -12,7 +14,7 @@ Use [lv_misc/lv_templ.c](https://github.com/littlevgl/lvgl/blob/master/lv_misc/l
   * closed with the subject: *name*, *size*, *state* etc. 
 * Typedefs
   * prefer `typedef struct` and `typedef enum` instead of  `struct name` and `enum name`
-  * always add a closing *..._t*
+  * always end `typedef struct` and `typedef enum` type names with `_t`
 * Abbreviations:
   * Use abbreviations on public names only if they become longer than 32 characters 
   * Use only very straightforward (e.g. pos: position) or well-established (e.g. pr: press) abbreviations 
