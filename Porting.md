@@ -329,7 +329,7 @@ lv_task_handler();
 In addition to `lv_indev_get_inactive_time()` you can check `lv_anim_count_running()` to see if every animations are finished.
 
 ### Using with an operating system
-LittlevGL is not thread-safe by default. Despite it, it's quite simple to use LittlevGL inside an operating system. 
+LittlevGL is **not thread-safe**. Despite it, it's quite simple to use LittlevGL inside an operating system. 
 
 The **simple scenario** is to don't use the operating system's tasks but use `lv_task`s. An _lv_task_ is a function called periodically in `lv_task_handler`. In the _lv_task_ you can get the state of the sensors, buffers etc and call LittlevGL functions to refresh the GUI. To create an _lv_task_ use: `lv_task_create(my_func, period_ms, LV_TASK_PRIO_LOWEST/LOW/MID/HIGH/HIGHEST, custom_ptr)`
 
