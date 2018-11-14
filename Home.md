@@ -1,4 +1,4 @@
-## Welcome LittelvGL Embedded GUI Library
+## Welcome LittlevGL Embedded GUI Library
 
 ![LittlevGL cover](https://littlevgl.com/docs/themes/lv_theme_intro.png)
 
@@ -21,7 +21,7 @@
 ### How to get started?
 
 #### Read the documentation
-Reading the documentation first is always a good idea. Don't be affraid it takes only a little time to learn the basics.
+Reading the documentation first is always a good idea. Don't be afraid it takes only a little time to learn the basics.
 
 You can start here with [Porting](https://github.com/littlevgl/lvgl/wiki/Porting) or with an [Introduction](https://github.com/littlevgl/lvgl/wiki/Objects) to the library.
 
@@ -30,7 +30,7 @@ There is a tutorial to show you the most important parts step-by-step.
 
 It's located in the [lv_examples repository](https://github.com/littlevgl/lv_examples)
 
-#### Try LittelvGL in a PC simulator
+#### Try LittlevGL in a PC simulator
 If you don't have an embedded hardware with a display yet you can try the library on PC. The PC simulator uses a window on your monitor to simulate a display and uses your mouse to click on that display.
 
 The simulator is works with Windows, Linux, and OSX as well.
@@ -44,4 +44,4 @@ Use GitHub's issue tracker to:
 - Add new features
 - Help others
 
-Before contributing, read the realted document: [CONTRIBUTING](https://github.com/littlevgl/lvgl/blob/master/docs/CONTRIBUTING.md)
+Before contributing, read the related document: [CONTRIBUTING](https://github.com/littlevgl/lvgl/blob/master/docs/CONTRIBUTING.md)
