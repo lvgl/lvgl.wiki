@@ -1,3 +1,5 @@
+*Written for v5.3, revision 2*
+
 ## Welcome LittlevGL Embedded GUI Library
 
 ![LittlevGL cover](https://littlevgl.com/docs/themes/lv_theme_intro.png)
