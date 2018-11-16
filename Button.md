@@ -1,10 +1,10 @@
-_Written for v5.1_
+_Written for v5.1, revision 2_
 
 ## Overview
 
 Buttons can react on user **press**, **release** or **long press** via callback functions (`lv_action_t` function pointers). You can set the callback functions with: `lv_btn_set_action(btn, ACTION_TYPE, callback_func)`. The possible action types are:
 
-- LV_BTN_ACTION_CLICK: the button is released after pressing (clicked)
+- LV_BTN_ACTION_CLICK: the button is released after pressing (clicked) or, when using keypad, after the key `LV_GROUP_KEY_ENTER` is pressed
 - LV_BTN_ACTION_PR: the button is pressed
 - LV_BTN_ACTION_LONG_PR: the button is long pressed
 - LV_BTN_ACTION_LONG_PR_REPEAT: the button is long pressed and this action is triggered periodically
