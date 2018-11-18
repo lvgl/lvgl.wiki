@@ -182,7 +182,7 @@ lv_indev_drv_register(&indev_drv);  /*Register the driver in LittlevGL*/
   
 **read** is a function pointer which will be called periodically to report the current state of an input device. It can also buffer data and return _false_ when no more data to be read or _true_ when the buffer is not empty.
 
-To learn more about input devices visit [Input devices](https://littlevgl.com/basics#input-devices)
+To learn more about input devices visit [Input devices](https://littlevgl.com/basics#input-devices).
 
 ####  Touchpad, mouse or any pointer
 
@@ -196,7 +196,7 @@ The read function should look like this:
 ```c
 bool my_input_read(lv_indev_data_t*data)
 {
-    data->point.x = touchpad_x;
+    data->point.x = touchpad_x;   
     data->point.y = touchpad_y;
     data->state = LV_INDEV_STATE_PR or LV_INDEV_STATE_REL;
     return false; /*No buffering so no more data read*/
@@ -213,7 +213,7 @@ indev_drv.read = my_input_read;
 The read function should look like this:
 ```c
 bool keyboard_read(lv_indev_data_t*data){
-  data->key = last_key();
+  data->key = last_key();            /*Set the last pressed or released key*/
   if(key_pressed()){
     data->state = LV_INDEV_STATE_PR;
   }
@@ -231,7 +231,6 @@ To use a keyboard:
 -  Use _LV_GROUP_KEY_..._ to navigate among the objects in the group
 
 Visit [Touchpad-less navigation](https://github.com/littlevgl/lvgl/wiki/Input-devices#touchpad-less-navigation) to learn more.
-
 
 #### Encoder 
 ```c
