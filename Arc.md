@@ -2,7 +2,7 @@ _Written for v5.2_
 
 ## Overview
 
-The Arc object **draws an arc** within **start and end angles** and with a given **tickness**.
+The Arc object **draws an arc** within **start and end angles** and with a given **thickness**.
 
 To set the angles use the `lv_arc_set_angles(arc, start_angle, end_angle)` function. The zero degree is at the bottom of the object and the degrees are increasing in a counter-clockwise direction. The angles should be in [0;360] range.
 
