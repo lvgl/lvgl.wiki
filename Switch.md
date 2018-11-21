@@ -1,4 +1,4 @@
-_Written for v5.1_
+_Written for v5.1, revision 2_
 
 ## Overview
 
@@ -9,6 +9,8 @@ The Switch can be used to **turn on/off**  something. The look like a little sli
 - Using `lv_sw_on(sw)` and `lv_sw_off(sw)` functions
 
 A **callback function** can be assigned to call when the user uses the switch: `lv_sw_set_action(sw, my_action)`.
+
+**New in v5.3**: Switches can be animated by calling `lv_sw_set_anim_time(sw, anim_ms)`.
 
 ## Style usage
 
