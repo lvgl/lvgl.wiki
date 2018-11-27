@@ -1,4 +1,4 @@
-* [Anasayfa](../wiki/Home_tr)
+* [Hoşgeldiniz](../wiki/Welcome_tr)
 * [Porting](../wiki/Porting_tr)
 * [PC Simulator](../wiki/PC-simulator_tr)
 * [Nesneler](../wiki/Objects_tr)

@@ -9,7 +9,7 @@ In the Littlev Graphics Library the **basic building blocks** of a user interfac
 - [[Chart]]
 - [[Text area]]
 
-Click to check all the existing [object types](https://github.com/littlevgl/lvgl/wiki/Object-types). 
+Click to check all the existing [[Object types]]
 
 #### Object attributes
 

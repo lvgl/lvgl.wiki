@@ -12,7 +12,7 @@ The setting of a new value can happen with an **animation** from the current val
 
 ## Style usage
 
-- **background** is a [Base object](https://littlevgl.com/object-types/base-obj-lv_obj) therefore it uses its style elements. Its default style is: `LV_STYLE_PRETTY`.  
+- **background** is a [[Base object]]therefore it uses its style elements. Its default style is: `LV_STYLE_PRETTY`.  
 - **indicator** is similar to the background. Its styles can be set by: `lv_bar_set_style_indic(bar,&style_indic)`. It uses the _hpad_ and _vpad_ style elements to keep space from the background. Its default style is: `LV_STYLE_PRETTY_COLOR`.
 
 ## Notes
