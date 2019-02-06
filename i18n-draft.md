@@ -59,6 +59,15 @@ Later, if extend with `sprintf`-like formatter (not sure):
 - `char* _('text with param %s', optional1, optional2, ...)`
 - `char* _(number, 'text with param %s', optional1, optional2, ...)` (for plurals)
 
+### _n() - "not translate guard"
+
+**TBD**
+
+Some texts should not be translated (icons, for example). Need to avoid false extractor triggering and garbage in configs/imports.
+
+Why `gettext` suggest to use `_n()` for such things, instead of removing `_()` wrapper at all? Need to understand use cases. Should we have this feature?
+
+
 **TBD**
 
 Ideally, it would be nice to have `_(text, plural_number)` for plurals. But this will close possibility to extend function with optional params. Can this be resolved?
