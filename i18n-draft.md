@@ -36,6 +36,8 @@ Attach generated translations to be used by `i18n_gettext()`.
 Set locale to be used by `i18n_gettext()`.
 
 - _name_ - locale name, case insensitive (`en-GB`, `ru-RU`). If empty string passed - switch to default locale.
+  - Should be case insensitive and allow `_` instead of `-`.
+  - Locale names are not restricted to standard list, but only ascii chars allowed (for simple normalization).
 - _is_default_ - optional, mark locale as default for fallback. If never set - use first one from compiled catalog.
 
 Returns `false` if locale not found (use default one then).
